@@ -1,12 +1,11 @@
-import React, { useState, useEffect } from "react";
+import React, { useState } from "react";
 import { motion } from "framer-motion";
 import { ToastContainer, toast } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
-import { MdEmail } from "react-icons/md";
-import { FaGithub, FaLinkedin } from "react-icons/fa";
+import { MdEmail, MdContentCopy } from "react-icons/md";
+import { FaGithub, FaLinkedin, FaPaperPlane } from "react-icons/fa";
 import { SiCredly } from "react-icons/si";
 
-import SpaceBackground from "../components/SpaceBackground";
 import CardSpaceBackground from "../components/CardSpaceBackground";
 
 const socials = [
@@ -14,189 +13,199 @@ const socials = [
     name: "GitHub",
     icon: <FaGithub />,
     link: "https://github.com/DevaseeshKumar",
-    color: "#8b5cf6",
+    color: "#a78bfa",
   },
   {
     name: "LinkedIn",
     icon: <FaLinkedin />,
-    link: "https://www.linkedin.com/in/sonti-devaseesh-kumar-37206627b/",
-    color: "#0A66C2",
+    link: "https://www.linkedin.com/in/sonti-devaseesh-kumar/",
+    color: "#60a5fa",
   },
   {
     name: "Email",
     icon: <MdEmail />,
     link: "mailto:devaseesh.sonti2005@gmail.com",
-    color: "#D93025",
+    color: "#f87171",
   },
   {
     name: "Credly",
     icon: <SiCredly />,
     link: "https://www.credly.com/users/sonti-devaseesh-kumar",
-    color: "#1DA1F2",
+    color: "#38bdf8",
   },
 ];
 
 const Contact = () => {
   const [formData, setFormData] = useState({ name: "", email: "", message: "" });
-
-  useEffect(() => window.scrollTo(0, 0), []);
+  const [copied, setCopied] = useState(false);
 
   const handleChange = (e) =>
     setFormData({ ...formData, [e.target.name]: e.target.value });
 
-  // Frontend-only FormSubmit handler
+  const handleCopyEmail = () => {
+    navigator.clipboard.writeText("devaseesh.sonti2005@gmail.com");
+    setCopied(true);
+    toast.success("Email copied to clipboard!", {
+      position: "bottom-right",
+      style: { background: "#0f172a", color: "#60a5fa", borderRadius: "12px" },
+    });
+    setTimeout(() => setCopied(false), 3000);
+  };
+
   const handleSubmit = (e) => {
     e.preventDefault();
-
     const form = e.target;
-
-    // Use FormData to send POST request (FormSubmit works only with form-encoded)
     const data = new FormData(form);
 
-    fetch("https://formsubmit.co/thorodinsonuru@gmail.com", {
+    fetch("https://formsubmit.co/devaseesh.sonti2005@gmail.com", {
       method: "POST",
       body: data,
     })
       .then((res) => {
         if (res.ok) {
-          toast.success(" Thank you for reaching out!", {
+          toast.success("Message sent successfully! I'll get back to you soon.", {
             position: "bottom-right",
-            style: { background: "#1e293b", color: "#fff", borderRadius: "8px", padding: "12px 16px" },
+            style: { background: "#0f172a", color: "#4ade80", borderRadius: "12px" },
           });
           setFormData({ name: "", email: "", message: "" });
         } else {
-          toast.error(" Failed to send. Please try again.");
+          toast.error("Failed to send message. Please try again.");
         }
       })
       .catch(() => {
-        toast.error(" Something went wrong. Check your connection.");
+        toast.error("Network error. Please check your internet connection.");
       });
   };
 
-  const cardVariants = {
-    hidden: { opacity: 0, y: 50 },
-    visible: { opacity: 1, y: 0, transition: { duration: 0.6, ease: "easeOut" } },
-  };
-
-  const itemVariants = {
-    hidden: { opacity: 0, y: 30 },
-    visible: { opacity: 1, y: 0, transition: { type: "spring", stiffness: 200 } },
-    hover: { scale: 1.05, transition: { type: "spring", stiffness: 250 } },
-  };
-
   return (
-    <section className="relative min-h-screen px-6 sm:px-10 md:px-20 py-16 flex justify-center bg-transparent">
-      <SpaceBackground />
+    <section id="contact" className="relative min-h-screen px-4 sm:px-10 md:px-20 py-16 md:py-24 flex justify-center items-center bg-transparent">
 
       <motion.div
-        className="relative z-10 w-full max-w-6xl rounded-3xl shadow-2xl border border-white/20 p-8 sm:p-12 md:p-16 flex flex-col gap-12 overflow-hidden bg-black/30 backdrop-blur-lg"
-        variants={cardVariants}
-        initial="hidden"
-        whileInView="visible"
+        className="relative z-10 w-full max-w-6xl rounded-3xl shadow-2xl border border-white/20 p-6 sm:p-12 md:p-16 flex flex-col gap-10 overflow-hidden bg-slate-900/40 dark:bg-black/30 backdrop-blur-xl"
+        initial={{ opacity: 0, y: 40 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.7 }}
         viewport={{ once: false, amount: 0.2 }}
       >
         <CardSpaceBackground />
 
-        <motion.h2
-          className="text-3xl sm:text-4xl md:text-5xl font-extrabold mb-6 text-center text-gray-900 dark:text-white relative z-10"
-          variants={itemVariants}
-        >
-          Let's{" "}
-          <span className="text-indigo-400">
-            Connect
-          </span>
-        </motion.h2>
+        <div className="relative z-10 flex flex-col gap-10">
+          {/* Header */}
+          <div className="text-center space-y-3">
+            <h2 className="text-3xl sm:text-5xl font-black text-gray-900 dark:text-white tracking-tight">
+              Get In <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-400 via-indigo-400 to-purple-400">Touch</span>
+            </h2>
+            <p className="text-gray-600 dark:text-gray-400 text-sm sm:text-base max-w-xl mx-auto">
+              Have a project, opportunity, or question? Send me a message or connect through social links.
+            </p>
+            <div className="w-24 h-1.5 bg-gradient-to-r from-blue-400 to-purple-500 mx-auto rounded-full" />
+          </div>
 
-        <motion.div
-          className="w-28 h-1 bg-gradient-to-r from-blue-400 to-purple-500 mx-auto rounded-full animate-pulse mb-12 relative z-10"
-          variants={itemVariants}
-        />
+          <div className="grid md:grid-cols-12 gap-8">
+            {/* Social & Email Copy Card */}
+            <div className="md:col-span-5 flex flex-col gap-6 p-6 sm:p-8 bg-white/10 dark:bg-slate-900/50 backdrop-blur-xl rounded-2xl border border-white/15 dark:border-white/10 shadow-xl">
+              <h3 className="text-xl font-bold text-gray-900 dark:text-white">Contact Info</h3>
 
-        <div className="flex flex-col md:flex-row gap-8 relative z-10">
-          {/* Socials Card */}
-          <motion.div
-            className="flex flex-col gap-6 p-6 md:p-8 bg-white/10 dark:bg-black/20 backdrop-blur-lg rounded-3xl shadow-xl border border-white/20 dark:border-gray-700 items-center md:items-start"
-            variants={itemVariants}
-          >
-            {socials.map((social, index) => (
-              <motion.a
-                key={index}
-                href={social.link}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="group p-4 md:p-6 rounded-2xl flex items-center justify-center md:justify-start gap-3 w-full transition-all duration-150 cursor-pointer"
-                style={{ color: social.color }}
-                whileHover={{
-                  scale: 1.1,
-                  x: 5,
-                  boxShadow: `0 0 20px ${social.color}, 0 0 30px ${social.color}40`,
-                }}
-                whileTap={{ scale: 0.95 }}
-              >
-                <div className="text-4xl">{social.icon}</div>
-                <span className="text-lg font-semibold text-gray-900 dark:text-white">
-                  {social.name}
-                </span>
-              </motion.a>
-            ))}
-          </motion.div>
+              {/* Quick Copy Box */}
+              <div className="p-4 rounded-xl bg-white/10 dark:bg-white/5 border border-white/10 space-y-2">
+                <span className="text-xs text-gray-400 font-medium">Direct Email</span>
+                <div className="flex items-center justify-between gap-2">
+                  <span className="text-xs sm:text-sm font-semibold text-blue-400 truncate">
+                    devaseesh.sonti2005@gmail.com
+                  </span>
+                  <button
+                    onClick={handleCopyEmail}
+                    className="p-2 rounded-lg bg-blue-500/20 hover:bg-blue-500/30 text-blue-400 transition-colors shrink-0"
+                    title="Copy Email"
+                  >
+                    <MdContentCopy className="text-base" />
+                  </button>
+                </div>
+              </div>
 
-          {/* Contact Form */}
-          <motion.form
-            onSubmit={handleSubmit}
-            className="flex-1 space-y-6 p-6 md:p-8 bg-white/10 dark:bg-black/20 backdrop-blur-lg rounded-3xl shadow-xl border border-white/20 dark:border-gray-700"
-            variants={itemVariants}
-          >
-            <input type="hidden" name="_captcha" value="false" />
-            <input type="hidden" name="_template" value="table" />
+              {/* Social links */}
+              <div className="space-y-3 pt-2">
+                <span className="text-xs text-gray-400 font-medium">Connect Online</span>
+                <div className="grid grid-cols-2 gap-3">
+                  {socials.map((social, index) => (
+                    <motion.a
+                      key={index}
+                      href={social.link}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      whileHover={{ scale: 1.05, y: -2 }}
+                      whileTap={{ scale: 0.95 }}
+                      className="p-3.5 rounded-xl bg-white/10 dark:bg-white/5 border border-white/10 flex items-center gap-3 text-sm font-semibold text-gray-800 dark:text-white hover:border-blue-400/40 transition-all"
+                    >
+                      <span className="text-xl" style={{ color: social.color }}>
+                        {social.icon}
+                      </span>
+                      <span>{social.name}</span>
+                    </motion.a>
+                  ))}
+                </div>
+              </div>
+            </div>
 
-            <motion.div variants={itemVariants}>
-              <label className="block mb-2 text-gray-800 dark:text-gray-300 font-semibold">Name</label>
-              <input
-                type="text"
-                name="name"
-                required
-                value={formData.name}
-                onChange={handleChange}
-                placeholder="Your name"
-                className="w-full px-4 py-3 border rounded-xl shadow-inner focus:ring-2 focus:ring-blue-400 outline-none transition bg-white dark:bg-[#1e293b] dark:border-gray-700 dark:text-white"
-              />
-            </motion.div>
+            {/* Contact Form */}
+            <form
+              onSubmit={handleSubmit}
+              className="md:col-span-7 space-y-5 p-6 sm:p-8 bg-white/10 dark:bg-slate-900/50 backdrop-blur-xl rounded-2xl border border-white/15 dark:border-white/10 shadow-xl"
+            >
+              <input type="hidden" name="_captcha" value="false" />
+              <input type="hidden" name="_template" value="table" />
 
-            <motion.div variants={itemVariants}>
-              <label className="block mb-2 text-gray-800 dark:text-gray-300 font-semibold">Email</label>
-              <input
-                type="email"
-                name="email"
-                required
-                value={formData.email}
-                onChange={handleChange}
-                placeholder="you@gmail.com"
-                className="w-full px-4 py-3 border rounded-xl shadow-inner focus:ring-2 focus:ring-blue-400 outline-none transition bg-white dark:bg-[#1e293b] dark:border-gray-700 dark:text-white"
-              />
-            </motion.div>
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                <div>
+                  <label className="block text-xs font-semibold text-gray-700 dark:text-gray-300 mb-1.5">Your Name</label>
+                  <input
+                    type="text"
+                    name="name"
+                    required
+                    value={formData.name}
+                    onChange={handleChange}
+                    placeholder="Devaseesh Kumar"
+                    className="w-full px-4 py-3 rounded-xl bg-white/20 dark:bg-slate-800/60 border border-gray-300 dark:border-slate-700 focus:border-blue-500 text-gray-900 dark:text-white text-sm outline-none transition shadow-inner"
+                  />
+                </div>
 
-            <motion.div variants={itemVariants}>
-              <label className="block mb-2 text-gray-800 dark:text-gray-300 font-semibold">Message</label>
-              <textarea
-                name="message"
-                required
-                value={formData.message}
-                onChange={handleChange}
-                placeholder="Write your message..."
-                className="w-full px-4 py-3 border rounded-xl shadow-inner min-h-[150px] resize-none focus:ring-2 focus:ring-blue-400 outline-none transition bg-white dark:bg-[#1e293b] dark:border-gray-700 dark:text-white"
-              />
-            </motion.div>
+                <div>
+                  <label className="block text-xs font-semibold text-gray-700 dark:text-gray-300 mb-1.5">Your Email</label>
+                  <input
+                    type="email"
+                    name="email"
+                    required
+                    value={formData.email}
+                    onChange={handleChange}
+                    placeholder="you@example.com"
+                    className="w-full px-4 py-3 rounded-xl bg-white/20 dark:bg-slate-800/60 border border-gray-300 dark:border-slate-700 focus:border-blue-500 text-gray-900 dark:text-white text-sm outline-none transition shadow-inner"
+                  />
+                </div>
+              </div>
 
-            <motion.div className="flex justify-center" variants={itemVariants}>
-              <button
+              <div>
+                <label className="block text-xs font-semibold text-gray-700 dark:text-gray-300 mb-1.5">Message</label>
+                <textarea
+                  name="message"
+                  required
+                  rows={5}
+                  value={formData.message}
+                  onChange={handleChange}
+                  placeholder="Hi Devaseesh, I'd like to talk about..."
+                  className="w-full px-4 py-3 rounded-xl bg-white/20 dark:bg-slate-800/60 border border-gray-300 dark:border-slate-700 focus:border-blue-500 text-gray-900 dark:text-white text-sm outline-none transition shadow-inner resize-none"
+                />
+              </div>
+
+              <motion.button
+                whileHover={{ scale: 1.02 }}
+                whileTap={{ scale: 0.98 }}
                 type="submit"
-                className="flex items-center justify-center gap-2 bg-gradient-to-r from-blue-600 to-blue-700 hover:from-blue-700 hover:to-blue-800 text-white font-semibold py-3 px-6 rounded-xl transition-all duration-300 shadow-lg hover:shadow-blue-500/50"
+                className="w-full py-3.5 rounded-xl bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-500 hover:to-indigo-500 text-white font-bold text-sm shadow-xl flex items-center justify-center gap-2 transition-all"
               >
-                <MdEmail size={20} /> Send Message
-              </button>
-            </motion.div>
-          </motion.form>
+                <FaPaperPlane className="text-sm" /> Send Message
+              </motion.button>
+            </form>
+          </div>
         </div>
       </motion.div>
 

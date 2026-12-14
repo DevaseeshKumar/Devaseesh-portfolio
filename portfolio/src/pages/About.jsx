@@ -1,4 +1,4 @@
-import React, { useEffect } from "react";
+import React from "react";
 import { motion } from "framer-motion";
 import { FaReact, FaNodeJs, FaDocker, FaAws } from "react-icons/fa";
 import {
@@ -8,7 +8,6 @@ import {
   SiMongodb,
   SiMysql,
 } from "react-icons/si";
-import SpaceBackground from "../components/SpaceBackground";
 import CardSpaceBackground from "../components/CardSpaceBackground"; // 👈 import
 
 const skills = [
@@ -46,10 +45,6 @@ const skillVariants = {
 };
 
 const About = () => {
-  useEffect(() => {
-    window.scrollTo(0, 0);
-  }, []);
-
   return (
     <section
       id="about"
@@ -57,7 +52,6 @@ const About = () => {
                  bg-transparent transition-colors duration-500 flex justify-center"
     >
       {/* 🌌 Global space background */}
-      <SpaceBackground />
 
       {/* 🌌 Big Parent Card */}
       <motion.div
@@ -95,16 +89,7 @@ const About = () => {
               <span className="font-semibold text-blue-500">
                 Devaseesh Kumar
               </span>
-              , a passionate{" "}
-              <span className="font-semibold text-purple-500">
-                Full Stack Developer
-              </span>{" "}
-              and{" "}
-              <span className="font-semibold text-green-500">
-                DevOps Engineer
-              </span>
-              . I love building scalable applications, automating workflows,
-              and deploying projects on the cloud with modern CI/CD pipelines.
+              , an entry-level software engineer experienced in backend development, accessibility testing, and automation. I work with Java, Spring Boot, TypeScript, React, REST APIs, and SQL and NoSQL databases.
             </p>
           </motion.div>
 
@@ -148,28 +133,6 @@ const About = () => {
             </div>
           </motion.div>
 
-          {/* Interests Card */}
-          <motion.div
-            className="w-full bg-white/10 dark:bg-black/20 backdrop-blur-lg rounded-2xl 
-                       shadow-xl border border-white/20 p-8 sm:p-12"
-            variants={cardVariants}
-            initial="hidden"
-            whileInView="visible"
-            exit="exit"
-            viewport={{ once: false, amount: 0.3 }}
-          >
-            <h2 className="text-3xl sm:text-4xl md:text-5xl font-extrabold mb-6 text-gray-900 dark:text-white text-center">
-              <span className="text-indigo-400">
-                Interests & More
-              </span>
-            </h2>
-            <p className="text-base sm:text-lg md:text-xl text-gray-700 dark:text-gray-300 text-center">
-              I enjoy exploring new technologies, cloud platforms, and
-              contributing to projects that solve real-world problems. I focus
-              on blending development and operations to create efficient,
-              reliable, and user-friendly software.
-            </p>
-          </motion.div>
         </div>
       </motion.div>
     </section>

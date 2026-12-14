@@ -2,7 +2,6 @@ import React, { useEffect } from "react";
 import { motion } from "framer-motion";
 import { FaGithub, FaLinkedin, FaEnvelope } from "react-icons/fa";
 import { SiCredly } from "react-icons/si";
-import SpaceBackground from "../components/SpaceBackground";
 
 
 const socials = [
@@ -15,7 +14,7 @@ const socials = [
   {
     name: "LinkedIn",
     icon: <FaLinkedin className="text-blue-600" />,
-    link: "https://www.linkedin.com/in/sonti-devaseesh-kumar-37206627b/",
+    link: "https://www.linkedin.com/in/sonti-devaseesh-kumar/",
     color: "#0A66C2",
   },
   {
@@ -56,7 +55,6 @@ const Social = () => {
       variants={containerVariants}
     >
       {/* Space Background */}
-      <SpaceBackground className="absolute inset-0 z-0" />
 
       <motion.div
         className="relative z-10 max-w-6xl w-full rounded-3xl shadow-2xl border border-white/10 overflow-hidden"

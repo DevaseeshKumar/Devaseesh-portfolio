@@ -1,5 +1,4 @@
-// src/pages/Projects.jsx
-import React, { useState, useEffect } from "react";
+import React, { useState } from "react";
 import { motion } from "framer-motion";
 import {
   SiDocker,
@@ -11,18 +10,16 @@ import {
   SiMysql,
 } from "react-icons/si";
 import { FaExternalLinkAlt, FaGithub } from "react-icons/fa";
-import SpaceBackground from "../components/SpaceBackground";
 import CardSpaceBackground from "../components/CardSpaceBackground";
 
 const projects = [
-  // ... (same project data as before)
   {
     title: "Employee Leave Management System",
     role: "Full Stack",
     shortDescription:
-      "Role-based leave management app using MERN stack with email alerts.",
+      "MERN leave management app with role-based access for administrators, HR staff, and employees.",
     description:
-      "Full-stack MERN application with admin/employee roles, leave requests, email notifications, and secure authentication.",
+      "Full-stack application with leave request and approval workflows, employee profiles, leave history, and dashboards with charts.",
     duration: "Jan 2024 – Mar 2024",
     stack: [
       { name: "React", color: "#61DBFB", icon: <SiReact className="text-[#61DBFB]" /> },
@@ -36,9 +33,9 @@ const projects = [
     title: "Student Activity Portal",
     role: "Full Stack",
     shortDescription:
-      "Backend system for student event management with faculty assignment.",
+      "Portal for managing student events with administrator, faculty, and student access.",
     description:
-      "Spring Boot backend system for managing student events, faculty assignments, and automated email notifications.",
+      "Full-stack portal with user and event management, event creation, student registration, and participation tracking.",
     duration: "Mar 2024 – May 2024",
     stack: [
       { name: "React", color: "#61DBFB", icon: <SiReact className="text-[#61DBFB]" /> },
@@ -115,8 +112,8 @@ export default function Projects() {
     const rect = e.currentTarget.getBoundingClientRect();
     const x = e.clientX - rect.left;
     const y = e.clientY - rect.top;
-    const rotateX = ((y / rect.height - 0.5) * 20).toFixed(2);
-    const rotateY = ((x / rect.width - 0.5) * -20).toFixed(2);
+    const rotateX = ((y / rect.height - 0.5) * 15).toFixed(2);
+    const rotateY = ((x / rect.width - 0.5) * -15).toFixed(2);
     setTilt((prev) => ({
       ...prev,
       [i]: `rotateX(${rotateX}deg) rotateY(${rotateY}deg)`,
@@ -129,25 +126,20 @@ export default function Projects() {
       [i]: "rotateX(0deg) rotateY(0deg)",
     }));
 
-  useEffect(() => {
-    window.scrollTo(0, 0);
-  }, []);
-
   const cardVariants = {
     hidden: { opacity: 0, y: 50 },
     visible: { opacity: 1, y: 0, transition: { duration: 0.6, type: "spring", stiffness: 120 } },
   };
 
   return (
-    <motion.section
+    <section
       id="projects"
       className="relative min-h-screen px-4 sm:px-8 md:px-20 py-12 sm:py-16 md:py-20 flex flex-col items-center overflow-hidden transition-colors duration-300 bg-gray-50 text-gray-900 dark:bg-gray-950 dark:text-gray-100 border border-white/40 rounded-3xl"
     >
-      <SpaceBackground className="absolute inset-0 z-0" />
       <CardSpaceBackground />
 
       <motion.h2
-        className="text-3xl sm:text-4xl md:text-5xl font-extrabold text-center tracking-wide z-10 relative mb-4"
+        className="text-3xl sm:text-4xl md:text-5xl font-extrabold text-center tracking-wide z-10 relative mb-4 text-gray-900 dark:text-white"
       >
         My{" "}
         <span className="text-indigo-400">
@@ -156,7 +148,7 @@ export default function Projects() {
       </motion.h2>
 
       <motion.div
-        className="w-20 sm:w-24 h-1 bg-gradient-to-r from-blue-500 to-purple-600 mx-auto mb-8 sm:mb-12 rounded-full animate-pulse"
+        className="w-20 sm:w-24 h-1 bg-gradient-to-r from-blue-500 to-purple-600 mx-auto mb-8 sm:mb-12 rounded-full animate-pulse z-10"
       />
 
       {/* Filter Buttons */}
@@ -209,7 +201,7 @@ export default function Projects() {
               {/* Front */}
               <div className="absolute w-full h-full card-face bg-gray-100/80 dark:bg-[#112240]/80 backdrop-blur-lg rounded-3xl p-4 sm:p-6 shadow-xl border border-gray-200 dark:border-white/20 flex flex-col justify-between transition-colors">
                 <div>
-                  <h3 className="text-xl sm:text-2xl font-bold mb-1 sm:mb-2">
+                  <h3 className="text-xl sm:text-2xl font-bold mb-1 sm:mb-2 text-gray-900 dark:text-white">
                     {project.title}
                   </h3>
                   <p className="text-xs sm:text-sm italic text-gray-600 dark:text-gray-300 mb-1">
@@ -237,7 +229,7 @@ export default function Projects() {
                   </div>
                   <button
                     onClick={() => toggleFlip(i)}
-                    className="text-xs px-2 sm:px-3 py-1 rounded-full bg-indigo-600 text-white hover:bg-indigo-700 transition"
+                    className="text-xs px-3 py-1.5 rounded-full bg-indigo-600 text-white font-semibold hover:bg-indigo-700 transition"
                   >
                     More
                   </button>
@@ -245,34 +237,37 @@ export default function Projects() {
               </div>
 
               {/* Back */}
-              <div className="absolute w-full h-full card-face rotate-y-180 bg-gray-100/80 dark:bg-[#112240]/90 backdrop-blur-lg rounded-3xl p-4 sm:p-6 shadow-xl flex flex-col justify-between transition-colors">
-                <p className="text-gray-800 dark:text-gray-100 text-sm mb-4 sm:mb-6">
-                  {project.description}
-                </p>
-                <div className="flex justify-between items-center">
+              <div className="absolute w-full h-full card-face rotate-y-180 bg-gray-100/90 dark:bg-[#112240]/95 backdrop-blur-lg rounded-3xl p-4 sm:p-6 shadow-xl flex flex-col justify-between transition-colors">
+                <div>
+                  <h3 className="text-lg font-bold mb-2 text-indigo-400">{project.title}</h3>
+                  <p className="text-gray-800 dark:text-gray-100 text-sm leading-relaxed">
+                    {project.description}
+                  </p>
+                </div>
+                <div className="flex justify-between items-center pt-4 border-t border-white/10">
                   <div className="flex gap-4 sm:gap-6">
                     <a
                       href={project.github}
                       target="_blank"
                       rel="noreferrer"
-                      className="flex items-center gap-1 sm:gap-2 text-sm font-medium text-indigo-600 dark:text-indigo-400 hover:text-indigo-800 dark:hover:text-indigo-200 transition-colors"
+                      className="flex items-center gap-1.5 text-sm font-semibold text-indigo-600 dark:text-indigo-400 hover:text-indigo-800 dark:hover:text-indigo-200 transition-colors"
                     >
-                      <FaGithub /> Code
+                      <FaGithub className="text-lg" /> Code
                     </a>
                     {project.demo && project.demo !== "#" && (
                       <a
                         href={project.demo}
                         target="_blank"
                         rel="noreferrer"
-                        className="flex items-center gap-1 sm:gap-2 text-sm font-medium text-indigo-600 dark:text-indigo-400 hover:text-indigo-800 dark:hover:text-indigo-200 transition-colors"
+                        className="flex items-center gap-1.5 text-sm font-semibold text-indigo-600 dark:text-indigo-400 hover:text-indigo-800 dark:hover:text-indigo-200 transition-colors"
                       >
-                        <FaExternalLinkAlt /> Live
+                        <FaExternalLinkAlt className="text-sm" /> Live
                       </a>
                     )}
                   </div>
                   <button
                     onClick={() => toggleFlip(i)}
-                    className="text-xs px-2 sm:px-3 py-1 rounded-full bg-gray-700 text-white hover:bg-gray-900 dark:bg-gray-600 dark:hover:bg-gray-800 transition"
+                    className="text-xs px-3 py-1.5 rounded-full bg-gray-700 text-white hover:bg-gray-900 dark:bg-gray-600 dark:hover:bg-gray-800 font-semibold transition"
                   >
                     Back
                   </button>
@@ -282,6 +277,6 @@ export default function Projects() {
           </motion.div>
         ))}
       </div>
-    </motion.section>
+    </section>
   );
 }

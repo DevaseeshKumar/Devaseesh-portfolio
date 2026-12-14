@@ -1,22 +1,20 @@
-// src/pages/Education.jsx
-import React, { useEffect } from "react";
+import React from "react";
 import { motion } from "framer-motion";
-import SpaceBackground from "../components/SpaceBackground";
 import CardSpaceBackground from "../components/CardSpaceBackground";
 
 const educationData = [
   {
     degree: "Bachelor of Technology (B.Tech)",
     field: "Computer Science & Engineering",
-    institution: "KL University",
+    institution: "K L University, Vaddeswaram",
     year: "2022 - 2026",
-    status: "Pursuing",
-    score: "CGPA: 9.5 / 10",
+    status: "Completed",
+    score: "CGPA: 9.56 / 10",
   },
   {
     degree: "Intermediate (12th Grade)",
     field: "Science (MPC)",
-    institution: "Sri Chaitanya Junior College",
+    institution: "Sri Chaitanya Junior College, Vijayawada",
     year: "2020 - 2022",
     status: "Completed",
     score: "Percentage: 87%",
@@ -24,14 +22,13 @@ const educationData = [
   {
     degree: "Schooling (10th Grade)",
     field: "Secondary Education",
-    institution: "Bhashyam High School",
-    year: "2019 - 2020",
+    institution: "Bhashyam High School, Vijayawada",
+    year: "2020",
     status: "Completed",
     score: "Percentage: 99%",
   },
 ];
 
-// Animation variants
 const cardVariants = {
   hidden: { opacity: 0, y: 50 },
   visible: { opacity: 1, y: 0, transition: { duration: 0.6, ease: "easeOut" } },
@@ -39,8 +36,6 @@ const cardVariants = {
 };
 
 const Education = () => {
-  useEffect(() => window.scrollTo(0, 0), []);
-
   return (
     <section
       id="education"
@@ -48,7 +43,6 @@ const Education = () => {
                  bg-transparent transition-colors duration-500 flex justify-center"
     >
       {/* 🌌 Global Background */}
-      <SpaceBackground />
 
       {/* 🌌 Big Parent Card */}
       <motion.div

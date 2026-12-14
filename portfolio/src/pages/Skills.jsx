@@ -1,5 +1,4 @@
-// src/pages/Skills.jsx
-import React, { useEffect } from "react";
+import React from "react";
 import { motion } from "framer-motion";
 import {
   FaReact,
@@ -9,6 +8,7 @@ import {
   FaLinux,
   FaGithub,
   FaJs,
+  FaCode,
 } from "react-icons/fa";
 import {
   SiTailwindcss,
@@ -17,57 +17,66 @@ import {
   SiExpress,
   SiSpringboot,
   SiJenkins,
+  SiTypescript,
+  SiPostgresql,
+  SiNextdotjs,
 } from "react-icons/si";
-import SpaceBackground from "../components/SpaceBackground";
-import CardSpaceBackground from "../components/CardSpaceBackground"; // planets & stars
+import CardSpaceBackground from "../components/CardSpaceBackground";
+
+const categories = [
+  {
+    title: "Frontend",
+    skills: [
+      { name: "React", icon: <FaReact />, color: "#61DBFB" },
+      { name: "Next.js", icon: <SiNextdotjs />, color: "#a78bfa" },
+      { name: "TypeScript", icon: <SiTypescript />, color: "#3178c6" },
+      { name: "HTML & CSS", icon: <FaCode />, color: "#f97316" },
+      { name: "Tailwind CSS", icon: <SiTailwindcss />, color: "#38BDF8" },
+      { name: "JavaScript", icon: <FaJs />, color: "#F7DF1E" },
+    ],
+  },
+  {
+    title: "Backend",
+    skills: [
+      { name: "Node.js", icon: <FaNodeJs />, color: "#3C873A" },
+      { name: "Express.js", icon: <SiExpress />, color: "#A0A0A0" },
+      { name: "Spring Boot", icon: <SiSpringboot />, color: "#6DB33F" },
+      { name: "Java", icon: <SiSpringboot />, color: "#f97316" },
+      { name: "REST APIs", icon: <FaNodeJs />, color: "#60a5fa" },
+      { name: "C", icon: <FaCode />, color: "#60a5fa" },
+    ],
+  },
+  {
+    title: "DevOps",
+    skills: [
+      { name: "Docker", icon: <FaDocker />, color: "#2496ED" },
+      { name: "Jenkins", icon: <SiJenkins />, color: "#D24939" },
+      { name: "AWS", icon: <FaAws />, color: "#FF9900" },
+      { name: "GitHub Actions", icon: <FaGithub />, color: "#a78bfa" },
+    ],
+  },
+  {
+    title: "Tools & Databases",
+    skills: [
+      { name: "Linux", icon: <FaLinux />, color: "#FCC624" },
+      { name: "MongoDB", icon: <SiMongodb />, color: "#47A248" },
+      { name: "MySQL", icon: <SiMysql />, color: "#4479A1" },
+      { name: "PostgreSQL", icon: <SiPostgresql />, color: "#60a5fa" },
+      { name: "SQL", icon: <SiMysql />, color: "#60a5fa" },
+      { name: "Git & GitHub", icon: <FaGithub />, color: "#a78bfa" },
+      { name: "Postman", icon: <FaCode />, color: "#f97316" },
+      { name: "VS Code", icon: <FaCode />, color: "#60a5fa" },
+      { name: "Agile development", icon: <FaCode />, color: "#a78bfa" },
+    ],
+  },
+];
+
+const cardVariants = {
+  hidden: { opacity: 0, y: 30 },
+  visible: { opacity: 1, y: 0, transition: { duration: 0.6, ease: "easeOut" } },
+};
 
 const Skills = () => {
-  const categories = [
-    {
-      title: "Frontend",
-      skills: [
-        { name: "React", icon: <FaReact />, color: "#61DBFB" },
-        { name: "Tailwind CSS", icon: <SiTailwindcss />, color: "#38BDF8" },
-        { name: "JavaScript", icon: <FaJs />, color: "#F7DF1E" },
-      ],
-    },
-    {
-      title: "Backend",
-      skills: [
-        { name: "Node.js", icon: <FaNodeJs />, color: "#3C873A" },
-        { name: "Express.js", icon: <SiExpress />, color: "#A0A0A0" },
-        { name: "Spring Boot", icon: <SiSpringboot />, color: "#6DB33F" },
-      ],
-    },
-    {
-      title: "DevOps",
-      skills: [
-        { name: "Docker", icon: <FaDocker />, color: "#2496ED" },
-        { name: "Jenkins", icon: <SiJenkins />, color: "#D24939" },
-        { name: "AWS", icon: <FaAws />, color: "#FF9900" },
-        { name: "GitHub Actions", icon: <FaGithub />, color: "#6e5494" },
-      ],
-    },
-    {
-      title: "Tools",
-      skills: [
-        { name: "Linux", icon: <FaLinux />, color: "#FCC624" },
-        { name: "MongoDB", icon: <SiMongodb />, color: "#47A248" },
-        { name: "MySQL", icon: <SiMysql />, color: "#4479A1" },
-      ],
-    },
-  ];
-
-  useEffect(() => {
-    window.scrollTo(0, 0);
-  }, []);
-
-  // Smooth fade-in
-  const cardVariants = {
-    hidden: { opacity: 0, y: 30 },
-    visible: { opacity: 1, y: 0, transition: { duration: 0.6, ease: "easeOut" } },
-  };
-
   return (
     <section
       id="skills"
@@ -75,7 +84,6 @@ const Skills = () => {
                  bg-transparent transition-colors duration-500 flex justify-center"
     >
       {/* 🌌 Global space background */}
-      <SpaceBackground />
 
       {/* 🌌 Big Parent Card */}
       <motion.div
@@ -91,7 +99,7 @@ const Skills = () => {
 
         {/* Content wrapper */}
         <div className="relative z-10 flex flex-col gap-12">
-          {/* Title */}
+          {/* Title in Space Theme */}
           <motion.div
             className="text-center"
             variants={cardVariants}
@@ -101,11 +109,11 @@ const Skills = () => {
           >
             <h2 className="text-3xl sm:text-4xl md:text-5xl font-extrabold mb-4 text-gray-900 dark:text-white">
               Tech{" "}
-              <span className="text-amber-400">
+              <span className="text-indigo-400">
                 Stack
               </span>
             </h2>
-            <div className="w-24 h-1 bg-gradient-to-r from-blue-400 to-purple-500 mx-auto rounded-full" />
+            <div className="w-24 h-1 bg-gradient-to-r from-blue-400 to-purple-500 mx-auto rounded-full animate-pulse" />
           </motion.div>
 
           {/* Skill Categories */}
@@ -129,7 +137,7 @@ const Skills = () => {
                       key={j}
                       className="flex items-center gap-2 px-4 py-2 rounded-full text-sm font-medium
                                  border border-white/10 backdrop-blur-xl
-                                 bg-white/10 dark:bg-black/20
+                                 bg-white/10 dark:bg-black/20 text-gray-900 dark:text-white
                                  transition-all duration-300 cursor-pointer"
                       style={{ color: skill.color }}
                       whileHover={{

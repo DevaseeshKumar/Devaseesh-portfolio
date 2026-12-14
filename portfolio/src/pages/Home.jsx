@@ -1,17 +1,16 @@
 import Hero from "../pages/Hero";
 import About from "../pages/About";
+import Experience from "./Experience";
 import Education from "./Education";
 import Skills from "../pages/Skills";
 import Projects from "../pages/Projects";
 import Certifications from "../pages/Certifications";
 import Social from "../pages/Social";
 import Contact from "../pages/Contact";
-import SpaceBackground from "../components/SpaceBackground";
 
 const Home = () => {
   return (
     <>
-      <SpaceBackground />
 
       {/* Hero */}
       <section
@@ -25,7 +24,6 @@ const Home = () => {
 
       {/* About */}
       <section
-        id="about"
         className="min-h-screen flex items-center justify-center px-6 md:px-20"
       >
         <div className="w-full">
@@ -33,9 +31,10 @@ const Home = () => {
         </div>
       </section>
 
+      <Experience />
+
       {/* Education */}
       <section
-        id="education"
         className="min-h-screen flex items-center justify-center px-6 md:px-20"
       >
         <div className="w-full">
@@ -45,7 +44,6 @@ const Home = () => {
 
       {/* Skills */}
       <section
-        id="skills"
         className="min-h-screen flex items-center justify-center px-6 md:px-20"
       >
         <div className="w-full">
@@ -55,7 +53,6 @@ const Home = () => {
 
       {/* Projects */}
       <section
-        id="projects"
         className="min-h-screen flex items-center justify-center px-6 md:px-20"
       >
         <div className="w-full">
@@ -65,7 +62,6 @@ const Home = () => {
 
       {/* Certifications */}
       <section
-        id="certifications"
         className="min-h-screen flex items-center justify-center px-6 md:px-20"
       >
         <div className="w-full">
@@ -85,7 +81,6 @@ const Home = () => {
 
       {/* Contact */}
       <section
-        id="contact"
         className="min-h-screen flex items-center justify-center px-6 md:px-20"
       >
         <div className="w-full">

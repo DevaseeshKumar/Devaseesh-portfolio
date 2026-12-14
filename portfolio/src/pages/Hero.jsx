@@ -1,58 +1,73 @@
 import React from "react";
 import { Typewriter } from "react-simple-typewriter";
 import { motion } from "framer-motion";
-import { FaGithub, FaLinkedin, FaTwitter } from "react-icons/fa"; // ✅ React Icons
+import { FaGithub, FaLinkedin, FaReact, FaNodeJs, FaJs } from "react-icons/fa";
+import { SiMongodb, SiTypescript } from "react-icons/si";
 import profileImage from "../assets/Spider.jpg";
+
+const techBadges = [
+  { icon: <FaReact className="text-cyan-400" />, label: "React", position: "-top-3 -left-3" },
+  { icon: <FaNodeJs className="text-green-500" />, label: "Node.js", position: "top-1/4 -right-6" },
+  { icon: <FaJs className="text-yellow-400" />, label: "JS", position: "-bottom-2 -left-2" },
+  { icon: <SiMongodb className="text-emerald-500" />, label: "MongoDB", position: "bottom-1/3 -left-8" },
+  { icon: <SiTypescript className="text-blue-400" />, label: "TypeScript", position: "-top-4 right-6" },
+];
 
 const Hero = () => {
   return (
-    <section className="relative min-h-screen flex items-center px-6 md:px-20 overflow-hidden
-                        bg-transparent transition-colors duration-500 pt-20 md:pt-24">
+    <section className="relative min-h-[90vh] flex items-center justify-center px-6 md:px-20 overflow-hidden pt-24 pb-16">
+
+      {/* Background Glow */}
+      <div className="absolute top-1/4 left-1/4 w-96 h-96 bg-blue-500/10 rounded-full blur-3xl pointer-events-none" />
 
       {/* Hero content */}
-      <div className="grid md:grid-cols-2 gap-12 items-center w-full max-w-7xl mx-auto relative z-10">
-        
+      <div className="grid md:grid-cols-2 gap-12 lg:gap-16 items-center w-full max-w-7xl mx-auto relative z-10">
+
         {/* LEFT TEXT */}
         <motion.div
-          initial={{ opacity: 0, x: -80 }}
+          initial={{ opacity: 0, x: -60 }}
           animate={{ opacity: 1, x: 0 }}
-          transition={{ duration: 1, ease: "easeOut" }}
+          transition={{ duration: 0.8, ease: "easeOut" }}
+          className="space-y-6 text-left"
         >
-          <h1 className="text-4xl sm:text-5xl font-bold mb-4 text-gray-900 dark:text-white">
+          {/* Status Badge */}
+          <motion.div
+            initial={{ opacity: 0, y: -10 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 0.2 }}
+            className="inline-flex items-center gap-2.5 px-4 py-2 rounded-full
+                       bg-blue-500/10 dark:bg-blue-400/10 border border-blue-500/20 dark:border-blue-400/20
+                       text-blue-600 dark:text-blue-400 text-xs sm:text-sm font-semibold tracking-wide"
+          >
+            <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
+            Open for Full Stack Opportunities
+          </motion.div>
+
+          <h1 className="text-4xl sm:text-6xl font-black tracking-tight leading-tight text-gray-900 dark:text-white">
             Hi, I'm{" "}
-            <span className="text-blue-600 dark:text-blue-400">Devaseesh</span>
+            <span className="text-blue-600 dark:text-blue-400">
+              Devaseesh
+            </span>
           </h1>
 
-          <h2 className="text-xl sm:text-2xl font-semibold text-blue-600 dark:text-blue-300 mb-4">
+          <h2 className="text-xl sm:text-3xl font-bold text-blue-600 dark:text-blue-300 h-10">
             <Typewriter
-              words={["DevOps Engineer", "Full Stack Developer", "CI/CD Automator"]}
-              loop
+              words={["Software Engineer"]}
+              loop={false}
               cursor
               cursorStyle="|"
               typeSpeed={70}
               deleteSpeed={50}
-              delaySpeed={1500}
+              delaySpeed={1800}
             />
           </h2>
 
-          <motion.p
-            initial={{ opacity: 0, y: 30 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 1, delay: 0.3 }}
-            className="text-gray-700 dark:text-gray-400 mb-8 max-w-md"
-          >
-            I automate, build, and scale modern applications across cloud and
-            web platforms. From CI/CD pipelines to responsive React UIs, I blend
-            backend logic with DevOps magic to ship reliable software.
-          </motion.p>
+          <p className="text-base sm:text-lg text-gray-600 dark:text-gray-300 leading-relaxed max-w-xl">
+            Software engineer with internship experience in backend development, accessibility testing, and automation. I build full-stack applications with role-based access and database-driven workflows.
+          </p>
 
           {/* CTA Buttons */}
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 1, delay: 0.5 }}
-            className="flex flex-wrap gap-4"
-          >
+          <div className="flex flex-wrap items-center gap-4 pt-4">
             <motion.a
               whileHover={{ scale: 1.05 }}
               whileTap={{ scale: 0.95 }}
@@ -62,8 +77,7 @@ const Hero = () => {
                 const target = document.querySelector("#projects");
                 if (target) target.scrollIntoView({ behavior: "smooth" });
               }}
-              className="bg-blue-600 text-white dark:bg-blue-400 dark:text-black 
-                         px-6 py-3 rounded shadow hover:bg-blue-700 dark:hover:bg-blue-500 transition"
+              className="px-7 py-3.5 rounded-full font-bold text-white bg-blue-600 hover:bg-blue-700 dark:bg-blue-500 dark:hover:bg-blue-600 shadow-xl transition-all duration-300"
             >
               View Projects
             </motion.a>
@@ -73,64 +87,91 @@ const Hero = () => {
               whileTap={{ scale: 0.95 }}
               href="/Devaseesh_Kumar_Resume.pdf"
               download
-              className="border border-blue-500 dark:border-blue-400 text-blue-600 dark:text-blue-300 
-                         px-6 py-3 rounded hover:bg-blue-600 dark:hover:bg-blue-400 
-                         hover:text-white dark:hover:text-black transition"
+              className="px-7 py-3.5 rounded-full font-bold text-blue-600 dark:text-blue-300
+                         border border-blue-500 dark:border-blue-400 hover:bg-blue-50 dark:hover:bg-blue-950/40
+                         shadow-lg transition-all duration-300"
             >
               Download Resume
             </motion.a>
-          </motion.div>
+          </div>
 
-          {/* Social Links */}
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ delay: 0.7, duration: 1 }}
-            className="flex space-x-6 mt-8 text-2xl"
-          >
-            <motion.a
-              whileHover={{ scale: 1.2, rotate: 5 }}
-              href="https://github.com/DevaseeshKumar"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-gray-700 dark:text-gray-300 hover:text-blue-500 transition"
-            >
-              <FaGithub />
-            </motion.a>
+          {/* Social Links & Quick Stats */}
+          <div className="flex items-center gap-6 pt-6 border-t border-gray-200 dark:border-white/10">
+            <div className="flex items-center gap-4 text-2xl">
+              <motion.a
+                whileHover={{ scale: 1.25, rotate: 6 }}
+                href="https://github.com/DevaseeshKumar"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-gray-700 dark:text-gray-300 hover:text-blue-500 transition-colors"
+                aria-label="GitHub Profile"
+              >
+                <FaGithub />
+              </motion.a>
 
-            <motion.a
-              whileHover={{ scale: 1.2, rotate: 5 }}
-              href="https://www.linkedin.com/in/sonti-devaseesh-kumar-37206627b/"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-gray-700 dark:text-gray-300 hover:text-blue-500 transition"
-            >
-              <FaLinkedin />
-            </motion.a>
-          </motion.div>
+              <motion.a
+                whileHover={{ scale: 1.25, rotate: -6 }}
+                href="https://www.linkedin.com/in/sonti-devaseesh-kumar/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-gray-700 dark:text-gray-300 hover:text-blue-500 transition-colors"
+                aria-label="LinkedIn Profile"
+              >
+                <FaLinkedin />
+              </motion.a>
+            </div>
+
+            <div className="h-6 w-[1px] bg-gray-300 dark:bg-white/20" />
+
+            <div className="flex items-center gap-4 text-xs sm:text-sm text-gray-600 dark:text-gray-400">
+              <div>
+                <span className="font-bold text-blue-600 dark:text-blue-400 text-base">9.56</span> CGPA
+              </div>
+              <div>•</div>
+              <div>
+                <span className="font-bold text-purple-600 dark:text-purple-400 text-base">2026</span> Graduate
+              </div>
+            </div>
+          </div>
         </motion.div>
 
         {/* RIGHT PROFILE IMAGE */}
         <motion.div
-          initial={{ opacity: 0, x: 80 }}
-          animate={{ opacity: 1, x: 0 }}
-          transition={{ duration: 1, ease: "easeOut" }}
-          className="flex justify-center relative"
+          initial={{ opacity: 0, scale: 0.9 }}
+          animate={{ opacity: 1, scale: 1 }}
+          transition={{ duration: 0.8, ease: "easeOut" }}
+          className="flex justify-center relative my-8 md:my-0"
         >
-          <motion.div
-            animate={{ y: [0, -15, 0] }}
-            transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}
-            className="relative group"
-          >
-            <img
-  src={profileImage}
-  alt="Profile"
-  className="w-72 h-72 object-cover object-[center_45%] rounded-full shadow-2xl 
-             border-4 border-blue-500 dark:border-blue-400
-             transition-transform duration-500 group-hover:scale-105"
-/>
+          <div className="relative">
+            {/* Avatar Container - Clean solid border, NO gradient ring */}
+            <motion.div
+              animate={{ y: [0, -12, 0] }}
+              transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}
+              className="relative z-10"
+            >
+              <img
+                src={profileImage}
+                alt="Devaseesh Kumar Profile"
+                className="w-72 h-72 sm:w-80 sm:h-80 object-cover object-[center_45%] rounded-full shadow-2xl
+                           border-4 border-blue-500 dark:border-blue-400"
+              />
+            </motion.div>
 
-          </motion.div>
+            {/* Skill Badges around Profile */}
+            {techBadges.map((badge, idx) => (
+              <motion.div
+                key={idx}
+                animate={{ y: [0, idx % 2 === 0 ? -8 : 8, 0] }}
+                transition={{ duration: 3 + idx * 0.5, repeat: Infinity, ease: "easeInOut" }}
+                className={`absolute z-20 ${badge.position} flex items-center gap-1.5 px-3 py-1.5 rounded-full
+                           bg-white/90 dark:bg-slate-900/90 border border-gray-200 dark:border-slate-700
+                           shadow-xl backdrop-blur-md text-xs font-semibold text-gray-800 dark:text-white pointer-events-none`}
+              >
+                <span className="text-base sm:text-lg">{badge.icon}</span>
+                <span>{badge.label}</span>
+              </motion.div>
+            ))}
+          </div>
         </motion.div>
       </div>
     </section>
